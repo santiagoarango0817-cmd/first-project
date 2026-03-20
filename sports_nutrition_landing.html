@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sports Nutrition Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAFAF7;
+    --ink: #1A1A18;
+    --ink-soft: #4A4A45;
+    --ink-muted: #9A9A94;
+    --sage: #7A9E87;
+    --sage-light: #EEF4F0;
+    --border: rgba(26,26,24,0.10);
+    --border-soft: rgba(26,26,24,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,250,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 1.1rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 400;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 5rem;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(122,158,135,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.8rem;
+    font-weight: 400;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.3em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sage);
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    font-weight: 300;
+    max-width: 420px;
+    margin: 1.5rem auto 2.5rem;
+    line-height: 1.7;
+  }
+  .hero-cta {
+    display: inline-block;
+    padding: 0.85rem 2.2rem;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 400;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-cta:hover { background: var(--sage); transform: translateY(-1px); }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: var(--ink-muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .scroll-hint::after {
+    content: '';
+    display: block; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--ink-muted), transparent);
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 3rem;
+    color: var(--ink);
+  }
+
+  /* SERVICES GRID */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--cream);
+    padding: 2rem;
+    transition: background 0.25s;
+    position: relative;
+  }
+  .service-card:hover { background: var(--sage-light); }
+  .service-icon {
+    width: 36px; height: 36px;
+    background: var(--sage-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    color: var(--sage);
+    font-size: 1rem;
+  }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+  .service-card p {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* APPROACH */
+  .approach-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .approach-grid { grid-template-columns: 1fr; } }
+  .approach-text p {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+  .pillars { display: flex; flex-direction: column; gap: 1px; }
+  .pillar {
+    padding: 1.4rem 1.6rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    color: var(--sage);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+  .pillar h4 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* WHAT'S INCLUDED */
+  .included-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+  @media (max-width: 560px) { .included-list { grid-template-columns: 1fr; } }
+  .included-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.2rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  .check {
+    width: 18px; height: 18px; flex-shrink: 0;
+    background: var(--sage);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .check svg { width: 9px; height: 9px; }
+  .included-item span {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* QR SECTION */
+  .qr-section { background: white; }
+  .qr-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3rem;
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .qr-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+  .qr-card p {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.8rem;
+  }
+  .qr-input-row {
+    display: flex; gap: 8px; margin-bottom: 1.5rem;
+  }
+  .qr-input-row input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    background: white;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .qr-input-row input:focus { border-color: var(--sage); }
+  .qr-btn {
+    padding: 0.75rem 1.2rem;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 400;
+    transition: background 0.2s;
+  }
+  .qr-btn:hover { background: var(--sage); }
+  #qr-output { display: none; margin-top: 1.5rem; }
+  #qr-output canvas, #qr-output img { border-radius: 4px; }
+  .qr-tip {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+  .download-btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.6rem 1.4rem;
+    background: var(--sage-light);
+    color: var(--sage);
+    border: 1px solid var(--sage);
+    border-radius: 2px;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .download-btn:hover { background: var(--sage); color: white; }
+
+  /* CONTACT */
+  .contact-section { background: var(--ink); color: var(--cream); }
+  .contact-section .section-label { color: var(--sage); }
+  .contact-section .section-title { color: var(--cream); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-info p {
+    font-size: 0.95rem;
+    color: rgba(250,250,247,0.65);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+  .contact-link {
+    display: block;
+    color: var(--sage);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+    transition: opacity 0.2s;
+  }
+  .contact-link:hover { opacity: 0.7; }
+  .contact-cta {
+    padding: 0.9rem 2rem;
+    background: var(--sage);
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    display: inline-block;
+    font-weight: 400;
+    transition: opacity 0.2s;
+    margin-top: 1.5rem;
+  }
+  .contact-cta:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(250,250,247,0.08);
+    padding: 1.5rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: rgba(250,250,247,0.5);
+    font-weight: 300;
+  }
+  .footer-note {
+    font-size: 0.72rem;
+    color: rgba(250,250,247,0.3);
+    letter-spacing: 0.06em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.8s ease both; }
+  .hero .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero .hero-sub { animation-delay: 0.4s; }
+  .hero .hero-cta { animation-delay: 0.55s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-name">Your Name</a>
+  <span class="nav-tag">Sports Nutrition Consulting</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Evidence-Based · Personalized · Results-Driven</p>
+  <h1>Fuel your<br/><em>performance</em></h1>
+  <p class="hero-sub">Sports nutrition consulting tailored to your goals — from body composition to elite performance.</p>
+  <a href="#services" class="hero-cta">Explore Services</a>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="section-label">What I Offer</p>
+    <h2 class="section-title">Services designed<br/>around your goals</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l4 4"/></svg>
+        </div>
+        <h3>Body Composition Analysis</h3>
+        <p>In-depth assessment of muscle, fat, and metabolic markers to create a precise baseline for your transformation.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>1-on-1 Consultations</h3>
+        <p>Private, focused sessions built around your lifestyle, training schedule, and performance goals.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3>Personalized Nutrition Plan</h3>
+        <p>Custom macro and meal strategies that align with your sport, training load, and body composition targets.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M3 2.69a.5.5 0 0 1 .578-.46l15.44 2.573A.5.5 0 0 1 19.5 5.3V22a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5V3.2"/><path d="M8 10h8m-8 4h8m-8 4h5"/></svg>
+        </div>
+        <h3>Recipes & Meal Ideas</h3>
+        <p>Practical, performance-oriented recipes that are easy to prepare and designed to fuel your training.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+        </div>
+        <h3>Online / Remote Coaching</h3>
+        <p>Full-service nutrition coaching from anywhere — check-ins, plan adjustments, and ongoing support included.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+        </div>
+        <h3>Supplement Guidance</h3>
+        <p>Evidence-based recommendations on what to take, when, and why — cutting through the noise of the supplement industry.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3>Performance Nutrition</h3>
+        <p>Pre, intra, and post-training fueling strategies to maximize output, accelerate recovery, and sustain energy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- WHAT'S INCLUDED -->
+<section>
+  <div class="container">
+    <p class="section-label">Every Consultation</p>
+    <h2 class="section-title">What's always included</h2>
+    <div class="included-list">
+      <div class="included-item">
+        <div class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span>Full nutritional intake assessment</span>
+      </div>
+      <div class="included-item">
+        <div class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span>Active listening & personalized approach</span>
+      </div>
+      <div class="included-item">
+        <div class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span>Goal-setting aligned with your sport</span>
+      </div>
+      <div class="included-item">
+        <div class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span>Written summary & action plan</span>
+      </div>
+      <div class="included-item">
+        <div class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span>Supplement audit & recommendations</span>
+      </div>
+      <div class="included-item">
+        <div class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span>Follow-up support between sessions</span>
+      </div>
+      <div class="included-item">
+        <div class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span>Sample meal plan & recipe ideas</span>
+      </div>
+      <div class="included-item">
+        <div class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span>Progress tracking framework</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- APPROACH -->
+<section>
+  <div class="container">
+    <p class="section-label">My Approach</p>
+    <div class="approach-grid">
+      <div class="approach-text">
+        <h2 class="section-title" style="margin-bottom:1.5rem">Science meets<br/>the real world</h2>
+        <p>Nutrition should work with your life, not against it. I combine evidence-based methods with practical, sustainable strategies that actually fit your routine.</p>
+        <p>Whether you're training for competition, optimizing body composition, or simply want to feel stronger — the plan is always built around you.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <p class="pillar-num">01</p>
+          <h4>Evidence-Based Practice</h4>
+        </div>
+        <div class="pillar">
+          <p class="pillar-num">02</p>
+          <h4>100% Personalized Protocol</h4>
+        </div>
+        <div class="pillar">
+          <p class="pillar-num">03</p>
+          <h4>Active Listening First</h4>
+        </div>
+        <div class="pillar">
+          <p class="pillar-num">04</p>
+          <h4>Long-Term Sustainability</h4>
+        </div>
+        <div class="pillar">
+          <p class="pillar-num">05</p>
+          <h4>Ongoing Support & Adjustment</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- QR GENERATOR -->
+<section class="qr-section" id="qr">
+  <div class="container">
+    <p class="section-label" style="text-align:center">Business Card Tool</p>
+    <h2 class="section-title" style="text-align:center; margin-bottom:2rem">Generate your QR code</h2>
+    <div class="qr-card">
+      <h3>Link to this page</h3>
+      <p>Enter the URL where you host this page to generate a printable QR code for your business cards.</p>
+      <div class="qr-input-row">
+        <input type="text" id="qr-url" placeholder="https://yourwebsite.com" value="https://"/>
+        <button class="qr-btn" onclick="generateQR()">Generate</button>
+      </div>
+      <div id="qr-output">
+        <div id="qr-canvas"></div>
+        <p class="qr-tip">Right-click the QR code image and save it, then add it to your business card design.</p>
+        <a class="download-btn" id="dl-btn" onclick="downloadQR()">Download PNG</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title" style="margin-bottom:1.2rem">Ready to start?</h2>
+        <p>Reach out to schedule your first consultation. I work with clients in New York City and remotely across the US.</p>
+        <a href="mailto:your@email.com" class="contact-link">your@email.com</a>
+        <a href="tel:+1" class="contact-link">+1 (000) 000-0000</a>
+        <a href="#" class="contact-cta">Book a Consultation</a>
+      </div>
+      <div style="opacity:0.15; font-family:'Cormorant Garamond',serif; font-size:clamp(5rem,12vw,9rem); font-weight:300; line-height:1; color:white; text-align:right; user-select:none;">
+        Let's<br/>talk.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Your Name · Sports Nutrition</span>
+  <span class="footer-note">New York City · Remote Worldwide</span>
+</footer>
+
+<!-- QR CODE LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  function generateQR() {
+    const url = document.getElementById('qr-url').value.trim();
+    if (!url || url === 'https://') { alert('Please enter a valid URL first.'); return; }
+    const container = document.getElementById('qr-canvas');
+    container.innerHTML = '';
+    new QRCode(container, {
+      text: url,
+      width: 200,
+      height: 200,
+      colorDark: '#1A1A18',
+      colorLight: '#FAFAF7',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+    document.getElementById('qr-output').style.display = 'block';
+  }
+
+  function downloadQR() {
+    const canvas = document.querySelector('#qr-canvas canvas');
+    if (!canvas) { alert('Generate the QR code first.'); return; }
+    const link = document.createElement('a');
+    link.download = 'qr-code-business-card.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  document.getElementById('qr-url').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') generateQR();
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
